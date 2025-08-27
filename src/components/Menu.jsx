@@ -1,27 +1,38 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+// Import images
+import breadcrumbBg from '../assets/breadcrumb.png';
+import introVideoBg from '../assets/intro_video_bg.png';
+import playIcon from '../assets/icon/play.svg';
+import food1 from '../assets/food_menu/single_food_1.png';
+import food2 from '../assets/food_menu/single_food_2.png';
+import food3 from '../assets/food_menu/single_food_3.png';
+import food4 from '../assets/food_menu/single_food_4.png';
+import food5 from '../assets/food_menu/single_food_5.png';
+import food6 from '../assets/food_menu/single_food_6.png';
+
 const Menu = () => {
   const [activeTab, setActiveTab] = useState('Special');
 
   const menuItems = {
     Special: [
-      { id: 1, name: 'Pork Sandwich', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_1.png' },
-      { id: 2, name: 'Roasted Marrow', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_2.png' },
-      { id: 3, name: 'Summer Cooking', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_3.png' },
-      { id: 4, name: 'Easter Delight', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_4.png' },
-      { id: 5, name: 'Tiener Schnitze', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_5.png' },
-      { id: 6, name: 'Chicken Roast', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_6.png' }
+      { id: 1, name: 'Pork Sandwich', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food1 },
+      { id: 2, name: 'Roasted Marrow', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food2 },
+      { id: 3, name: 'Summer Cooking', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food3 },
+      { id: 4, name: 'Easter Delight', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food4 },
+      { id: 5, name: 'Tiener Schnitze', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food5 },
+      { id: 6, name: 'Chicken Roast', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food6 },
     ],
     Breakfast: [
-      { id: 4, name: 'Easter Delight', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_4.png' },
-      { id: 5, name: 'Tiener Schnitze', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_5.png' },
-      { id: 6, name: 'Chicken Roast', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_6.png' },
-      { id: 1, name: 'Pork Sandwich', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_1.png' },
-      { id: 2, name: 'Roasted Marrow', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_2.png' },
-      { id: 3, name: 'Summer Cooking', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: 'img/food_menu/single_food_3.png' }
+      { id: 4, name: 'Easter Delight', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food4 },
+      { id: 5, name: 'Tiener Schnitze', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food5 },
+      { id: 6, name: 'Chicken Roast', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food6 },
+      { id: 1, name: 'Pork Sandwich', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food1 },
+      { id: 2, name: 'Roasted Marrow', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food2 },
+      { id: 3, name: 'Summer Cooking', description: "They're wherein heaven seed hath nothing", price: '$40.00', image: food3 },
     ],
-    // Add other menu categories similarly
+    // Add other categories similarly
   };
 
   return (
@@ -29,7 +40,7 @@ const Menu = () => {
       {/* Breadcrumb Section */}
       <section 
         className="bg-cover bg-center py-20 relative" 
-        style={{ backgroundImage: "url('img/breadcrumb_bg.jpg')" }}
+        style={{ backgroundImage: `url(${breadcrumbBg})` }}
       >
         <div className="absolute inset-0 bg-[#f9f8f3]"></div>
         <div className="container mx-auto px-4 relative z-10">
@@ -59,7 +70,7 @@ const Menu = () => {
                     className={`px-4 py-2 font-medium flex items-center gap-2 ${activeTab === tab ? 'text-orange-500 border-b-2 border-orange-500' : 'text-gray-600'}`}
                     onClick={() => setActiveTab(tab)}
                   >
-                    {tab} <img src="img/icon/play.svg" alt="play" className="h-3" />
+                    {tab} <img src={playIcon} alt="play" className="h-3" />
                   </button>
                 ))}
               </div>
@@ -95,7 +106,7 @@ const Menu = () => {
       </section>
 
       {/* Video Section */}
-      <section className="intro_video_bg bg-cover bg-center py-32" style={{ backgroundImage: "url('img/intro_video_bg.jpg')" }}>
+      <section className="intro_video_bg bg-cover bg-center py-32" style={{ backgroundImage: `url(${introVideoBg})` }}>
         <div className="container mx-auto px-4">
           <div className="text-center text-white">
             <h2 className="text-4xl font-bold mb-8">Expect The Best</h2>

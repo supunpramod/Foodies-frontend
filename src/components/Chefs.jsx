@@ -1,6 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+// Import images
+import breadcrumbBg from '../assets/breadcrumb.png';
+import chef1 from '../assets/team/chefs_1.png';
+import chef2 from '../assets/team/chefs_2.png';
+import chef3 from '../assets/team/chefs_3.png';
 
 const Chefs = () => {
   const chefs = [
@@ -8,7 +13,7 @@ const Chefs = () => {
       id: 1,
       name: 'Adam Billiard',
       position: 'Chef Master',
-      image: 'img/team/chefs_1.png',
+      image: chef1,
       social: [
         { icon: 'ti-facebook', link: '#' },
         { icon: 'ti-twitter-alt', link: '#' },
@@ -20,7 +25,7 @@ const Chefs = () => {
       id: 2,
       name: 'Fred Macyard',
       position: 'Chef Master',
-      image: 'img/team/chefs_2.png',
+      image: chef2,
       social: [
         { icon: 'ti-facebook', link: '#' },
         { icon: 'ti-twitter-alt', link: '#' },
@@ -32,7 +37,7 @@ const Chefs = () => {
       id: 3,
       name: 'Justin Stuard',
       position: 'Chef Master',
-      image: 'img/team/chefs_3.png',
+      image: chef3,
       social: [
         { icon: 'ti-facebook', link: '#' },
         { icon: 'ti-twitter-alt', link: '#' },
@@ -47,7 +52,7 @@ const Chefs = () => {
       {/* Breadcrumb Section */}
       <section 
         className="bg-cover bg-center py-20 relative" 
-        style={{ backgroundImage: "url('img/breadcrumb_bg.jpg')" }}
+        style={{ backgroundImage: `url(${breadcrumbBg})` }}
       >
         <div className="absolute inset-0 bg-[#f9f8f3]"></div>
         <div className="container mx-auto px-4 relative z-10">
@@ -101,9 +106,6 @@ const Chefs = () => {
           </div>
         </div>
       </section>
-
-      
-      
     </div>
   );
 };
